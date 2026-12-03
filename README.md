@@ -1,4 +1,4 @@
-# Terraform Shared Services Platform
+# Terraform Shared Services Platform AWS
 
 Infrastructure as Code project built with Terraform and Floci.
 
