@@ -15,8 +15,6 @@ The infrastructure includes:
 - Amazon SQS Queue
 - IAM Role and Policy
 
-The project was developed to learn Terraform best practices such as modularization, reusable configuration, state management and inter-module communication.
-
 ---
 
 ## Architecture
