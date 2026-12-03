@@ -1,0 +1,6 @@
+services:
+  floci:
+    image: floci/floci:latest
+
+    ports:
+      - "4566:4566"
