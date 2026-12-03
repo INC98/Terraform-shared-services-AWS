@@ -1,55 +1,104 @@
-# Terraform Shared Services Platform AWS
+# Terraform Shared Services Platform - AWS
 
-Infrastructure as Code project built with Terraform and Floci.
+Infrastructure as Code (IaC) project built with Terraform and Floci (local AWS emulator).
 
-## Overview
-
-This project implements a shared services platform using reusable Terraform modules.
-
-The infrastructure includes:
-
-- S3 bucket for logs
-- S3 bucket for artifacts
-- AWS Systems Manager Parameter Store
-- AWS Secrets Manager
-- Amazon SQS Queue
-- IAM Role and Policy
+This project demonstrates how to design and manage a reusable Shared Services Platform using Terraform modules and AWS services.
 
 ---
 
 ## Architecture
 
-Shared Services Platform
+The platform provides common infrastructure services that could be consumed by multiple applications.
 
-├── S3 Logs Bucket
-├── S3 Artifacts Bucket
-├── Parameter Store
-├── Secrets Manager
-├── SQS Queue
-└── IAM Role & Policy
+```text
+                    Shared Services Platform
+
+         +-----------------------------------+
+         |          IAM Role & Policy        |
+         +-----------------------------------+
+                        |
+                        v
+
+         +-----------------------------------+
+         |        AWS Secrets Manager        |
+         +-----------------------------------+
+
+         +-----------------------------------+
+         |     AWS Systems Manager (SSM)     |
+         |         Parameter Store           |
+         +-----------------------------------+
+
+         +-----------------------------------+
+         |             SQS Queue             |
+         +-----------------------------------+
+
+                 +-----------------+
+                 |                 |
+                 v                 v
+
+      +------------------+   +----------------------+
+      |   Logs Bucket    |   |   Artifacts Bucket   |
+      +------------------+   +----------------------+
+```
+
+---
+
+## Services Implemented
+
+### Amazon S3
+
+- Logs Bucket
+- Artifacts Bucket
+
+### AWS Systems Manager Parameter Store
+
+- Centralized application configuration
+
+### AWS Secrets Manager
+
+- Secure storage of sensitive values
+
+### Amazon SQS
+
+- Messaging queue for application alerts
+
+### AWS IAM
+
+- IAM Role
+- IAM Policy
+- Least-privilege access to Secrets Manager
 
 ---
 
 ## Project Structure
 
-terraform/
+```text
+terraform-shared-services/
 
-├── modules/
-│   ├── iam/
-│   ├── parameter-store/
-│   ├── s3/
-│   ├── secrets/
-│   └── sqs/
+├── floci/
+│   └── docker-compose.yml
 │
-├── locals.tf
-├── main.tf
-├── outputs.tf
-├── provider.tf
-└── variables.tf
+├── terraform/
+│   ├── locals.tf
+│   ├── main.tf
+│   ├── outputs.tf
+│   ├── provider.tf
+│   ├── variables.tf
+│   │
+│   └── modules/
+│       ├── iam/
+│       ├── parameter-store/
+│       ├── s3/
+│       ├── secrets/
+│       └── sqs/
+│
+├── .gitignore
+└── README.md
+```
 
 ---
 
-## Terraform Concepts Used
+## Terraform Concepts Demonstrated
 
 - Providers
 - Resources
@@ -57,29 +106,44 @@ terraform/
 - Locals
 - Outputs
 - Modules
-- Terraform State
-- terraform state mv
+- State Management
+- `terraform state mv`
 - Common Tags
-- Least Privilege IAM Policies
-- Inter-module communication
+- Least Privilege
+- Infrastructure Refactoring
+- Inter-module Communication
 
 ---
 
-## Key Learnings
-
-- Infrastructure modularization
-- State management
-- Refactoring infrastructure without recreation
-- Sharing information through outputs
-- Building reusable modules
-- Centralizing configuration with variables and locals
-- Applying common tags across infrastructure
-
----
-
-## How to Run
+## Running the Project
 
 Initialize Terraform:
 
 ```bash
 terraform init
+```
+
+Review the execution plan:
+
+```bash
+terraform plan
+```
+
+Apply infrastructure changes:
+
+```bash
+terraform apply
+```
+
+---
+
+## Local Environment
+
+This project uses Floci to emulate AWS services locally.
+
+Start the environment:
+
+```bash
+cd floci
+docker compose up -d
+```
